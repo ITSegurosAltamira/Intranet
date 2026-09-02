@@ -2,6 +2,7 @@ import {  Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Login from './routes/Login';
 import Home from './routes/Home/Home';
+import HomeNuevo from './routes/HomeNuevo/HomeNuevo';
 import ProtectedRoute from './routes/ProtectedRoute';
 import { AuthProvider } from './auth/AuthProvider';
 import Signup from './routes/Signup';
@@ -48,7 +49,8 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/change-password-verify" element={<ChangePasswordVerify />} />
         <Route path="/" element={<ProtectedRoute />}>
-            <Route path="home" element={<Home />} />
+            <Route path="home" element={<HomeNuevo />} />
+            <Route path="home-legacy" element={<Home />} />
             <Route path="RecibodePago" element={<RecibodePago />} />
             <Route path="RecibodePago/:reci_num" element={<RecibodePagoDetallado />} />
             <Route path="Prestaciones" element={<Prestaciones />} />

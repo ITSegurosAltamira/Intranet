@@ -11,52 +11,10 @@ import { useAuth } from '@/auth/AuthProvider';
 import { useState, useEffect } from 'react';
 import { Balloons, Confetti, Sparkles, BurstOverlay } from './Celebration';
 import Liston from './Liston';
+import { esCumpleanos, esAniversarioEmpresa, calcularAnosEnEmpresa, getPrimerNombre } from '@/routes/HomeNuevo/utils/celebraciones';
 interface CarruselProps {
   nombres: string | null;
   sexo: string | null;
-}
-
-function getPrimerNombre(nombres: string | null): string {
-  if (!nombres) return '';
-  const primerNombre = nombres.trim().split(' ')[0];
-  return primerNombre.charAt(0).toUpperCase() + primerNombre.slice(1).toLowerCase();
-}
-
-function parseDateOnly(dateStr: string | null): { year: number; month: number; day: number } | null {
-  if (!dateStr) return null;
-  const datePart = dateStr.split('T')[0];
-  const parts = datePart.split('-');
-  if (parts.length !== 3) return null;
-  return {
-    year: parseInt(parts[0], 10),
-    month: parseInt(parts[1], 10) - 1,
-    day: parseInt(parts[2], 10),
-  };
-}
-
-function esCumpleanos(fecha_nac: string | null): boolean {
-  const parts = parseDateOnly(fecha_nac);
-  if (!parts) return false;
-  const hoy = new Date();
-  return hoy.getMonth() === parts.month && hoy.getDate() === parts.day;
-}
-
-function esAniversarioEmpresa(fecha_ing: string | null): boolean {
-  const parts = parseDateOnly(fecha_ing);
-  if (!parts) return false;
-  const hoy = new Date();
-  // Solo celebrar si lleva al menos 1 año en la empresa
-  return (
-    hoy.getMonth() === parts.month &&
-    hoy.getDate() === parts.day &&
-    hoy.getFullYear() > parts.year
-  );
-}
-
-function calcularAnosEnEmpresa(fecha_ing: string | null): number {
-  const parts = parseDateOnly(fecha_ing);
-  if (!parts) return 0;
-  return new Date().getFullYear() - parts.year;
 }
 
 function Carrusel({ nombres, sexo = 'M' }: CarruselProps) {

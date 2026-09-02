@@ -1,3 +1,33 @@
 /* Tailwind v4 — solo theme variables y utilities, SIN preflight para no romper Bootstrap */
+@import "./fonts.css";
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css";
+
+@theme {
+  --color-brand-900: #003391;
+  --color-brand-800: #003896;
+  --color-brand-600: #1565c0;
+  --color-brand-300: #4f7ccf;
+  --color-brand-50: #eaf2ff;
+
+  --color-accent-600: #ff7b00;
+  --color-accent-500: #f48134;
+  --color-accent-400: #fd8719;
+  --color-accent-100: #ffd29b;
+
+  --color-cream: #ffeadb;
+
+  /* Azul profundo de marca (footer corporativo, fondos oscuros) */
+  --color-azul-deep: #16264c;
+
+  --font-display: "Gotham", "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Gotham", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Red de seguridad: evita que un elemento desbordado (ancho fijo, zoom, etc.)
+   fuerce scroll horizontal en toda la página, sobre todo en móvil. */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}

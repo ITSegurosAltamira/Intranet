@@ -14,6 +14,17 @@
 
 
 
+/* Bootstrap 5.3 deja `visibility: collapse` en `.navbar-collapse` hasta que se
+   agrega la clase `.show`; en un navbar "siempre expandido" esa clase nunca
+   llega, así que el menú queda con display:flex pero invisible. Se fuerza la
+   visibilidad para que el "expand" realmente muestre el contenido.
+   Sin selector de ancestro: en móvil el Offcanvas real se monta vía portal
+   fuera de #Navegador/.navbar-expand, así que exigir ese ancestro dejaba el
+   menú vacío al abrirlo en el celular. */
+.navbar-collapse {
+    visibility: visible !important;
+}
+
 .navbar-expand .navbar-nav {
     display: flex;
     flex-direction: row;
@@ -107,7 +118,6 @@
 .right-div {
     display: flex;
     flex-direction: column;
-    margin-left: 1rem;
     font-weight: 500;
     white-space: nowrap;
 }

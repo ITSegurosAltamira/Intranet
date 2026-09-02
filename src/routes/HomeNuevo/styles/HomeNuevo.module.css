@@ -1,0 +1,578 @@
+@import url('https://fonts.googleapis.com/css2?family=Grape+Nuts&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ─────────────────────────── Título y subtítulo del Hero (idéntico al Home legacy) ─────────────────────────── */
+
+.heroTitle {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 5px 5px 2px #003896;
+  line-height: 1.05;
+}
+
+.heroSubtitle {
+  font-family: "Grape Nuts", cursive;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  line-height: 1.25;
+}
+
+/* ─────────────────────────── Carrusel de videos (stack en perspectiva) ─────────────────────────── */
+
+.videoCarousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.videoCarouselStack {
+  position: relative;
+  width: 280px;
+  height: 480px;
+  perspective: 1400px;
+}
+
+.videoCarouselCard {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 280px;
+  height: 480px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.videoCarouselCardInner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, #0b1c4d, #1a3fb0);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 20, 80, 0.35);
+}
+
+.videoCarouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem;
+  color: #f48134;
+  cursor: pointer;
+  z-index: 30;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.videoCarouselArrowLeft {
+  left: 0;
+}
+
+.videoCarouselArrowRight {
+  right: 0;
+}
+
+@media (min-width: 640px) {
+  .videoCarouselArrowLeft {
+    left: 2vw;
+  }
+
+  .videoCarouselArrowRight {
+    right: 2vw;
+  }
+}
+
+.videoCarouselArrow:hover {
+  color: #ff7b00;
+}
+
+.videoCarouselDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+}
+
+.videoCarouselDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 51, 145, 0.25);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.videoCarouselDotActive {
+  width: 1.5rem;
+  background: #f48134;
+}
+
+@media (max-width: 640px) {
+  .videoCarouselStack {
+    width: 200px;
+    height: 340px;
+  }
+
+  .videoCarouselCard {
+    width: 200px;
+    height: 340px;
+  }
+}
+
+/* ─────────────────────────── Barritas de progreso del Hero ─────────────────────────── */
+
+.heroBar {
+  flex: 1;
+  height: 10px;
+  min-width: 2rem;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.heroBarFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #f48134;
+}
+
+.heroBarFillDone {
+  width: 100%;
+}
+
+.heroBarFillActive {
+  animation-name: cardCarouselFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* ─────────────────────────── Card Carousel (accesos directos / trámites) ─────────────────────────── */
+
+.cardCarouselViewportWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cardCarouselViewport {
+  overflow: hidden;
+  padding: 0.5rem 0 0.25rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cardCarouselArrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  color: #003896;
+  box-shadow: 0 6px 18px rgba(0, 51, 145, 0.2);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 5;
+}
+
+.cardCarouselArrow:hover {
+  color: #f48134;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 51, 145, 0.28);
+}
+
+.cardCarouselArrowLeft {
+  margin-right: -0.25rem;
+}
+
+.cardCarouselArrowRight {
+  margin-left: -0.25rem;
+}
+
+.cardCarouselTrack {
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.cardCarouselPage {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0 0.25rem;
+}
+
+@media (max-width: 900px) {
+  .cardCarouselPage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .cardCarouselPage {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.cardCarouselItem {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.85 / 4;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  display: block;
+  box-shadow: 0 8px 20px rgba(0, 51, 145, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cardCarouselItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 51, 145, 0.22);
+}
+
+.cardCarouselImage {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #003896, #4f7ccf);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardCarouselOverlay {
+  position: absolute;
+  inset: 0;
+  /* Azul oscuro sólido abajo (donde va el texto) que se difumina a
+     transparente hacia arriba, dejando ver la imagen del card. */
+  background: linear-gradient(
+    to top,
+    rgba(0, 25, 72, 0.96) 0%,
+    rgba(0, 25, 72, 0.85) 28%,
+    rgba(0, 25, 72, 0.35) 62%,
+    rgba(0, 25, 72, 0) 88%
+  );
+}
+
+.cardCarouselCaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem;
+  color: #fff;
+}
+
+.cardCarouselLabel {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.cardCarouselDescription {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Barritas de progreso (paginación con autoplay, estilo "stories") */
+
+.cardCarouselBars {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+}
+
+.cardCarouselBar {
+  flex: 1;
+  height: 12.5px;
+  min-width: 1.5rem;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(0, 51, 145, 0.15);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cardCarouselBarFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #f4a83a;
+}
+
+.cardCarouselBarFillDone {
+  width: 100%;
+}
+
+.cardCarouselBarFillActive {
+  animation-name: cardCarouselFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes cardCarouselFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Carrusel de tarjetas en móvil: una tarjeta a la vez con "peek" de la
+   siguiente y scroll-snap táctil (estilo carrusel de app nativa). */
+
+.mobileTrack {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4vw;
+  padding: 0.25rem 16vw 0.5rem 4vw;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobileTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.mobileItem {
+  flex: 0 0 78vw;
+  scroll-snap-align: start;
+}
+
+.mobileDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.mobileDot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 51, 145, 0.2);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobileDotActive {
+  width: 1.5rem;
+  background: #f48134;
+}
+
+/* ─────────────────────────── CTA rutograma / expediente ─────────────────────────── */
+
+.ctaBlock {
+  background: linear-gradient(120deg, #003896 0%, #4f7ccf 60%, #f48134 100%);
+  box-shadow: 0 12px 30px rgba(0, 51, 145, 0.25);
+}
+
+/* ─────────────────────────── Card "Conozcámonos" ─────────────────────────── */
+
+.conozcamonosCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.35rem;
+  border: none;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(120deg, #003391 0%, #4f7ccf 60%, #fd8719 100%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.conozcamonosCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 51, 145, 0.3);
+}
+
+/* ─────────────────────────── Botones sobre el video activo ─────────────────────────── */
+
+.videoCarouselCardMedia {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.videoCarouselVideoTag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  background: #0b1c4d;
+}
+
+.videoCarouselOverlayBtn {
+  position: absolute;
+  top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 15, 51, 0.55);
+  color: #fff;
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.videoCarouselOverlayBtn:hover {
+  background: rgba(0, 15, 51, 0.8);
+  transform: scale(1.05);
+}
+
+.videoCarouselFullscreenBtn {
+  right: 0.6rem;
+}
+
+.videoCarouselInstagramBtn {
+  left: 0.6rem;
+  color: #f48134;
+}
+
+/* ─────────────────────────── Línea cronológica ─────────────────────────── */
+
+.timelineTrack {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4vw;
+  padding: 0.5rem 1rem 1.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.timelineTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.timelineItem {
+  flex: 0 0 80vw;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .timelineItem {
+    flex: 0 0 calc(25% - 1.125rem);
+  }
+}
+
+.timelineNode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.timelineIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: #003896;
+  z-index: 2;
+}
+
+.timelineConnector {
+  flex: 1 1 auto;
+  height: 0;
+  border-top: 2px dashed #d4d9e2;
+  margin-left: 0.5rem;
+}
+
+.timelineItem:last-child .timelineConnector {
+  display: none;
+}
+
+.timelineYear {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #003896;
+  margin-bottom: 0.35rem;
+}
+
+.timelineText {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3f4d5c;
+}
+
+.timelineArrows {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.timelineArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.25rem;
+  border-radius: 999px;
+  border: 1px solid #d4d9e2;
+  background: #fff;
+  color: #003896;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.timelineArrow:hover {
+  background: #003896;
+  color: #fff;
+}
